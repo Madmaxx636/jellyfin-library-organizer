@@ -2,67 +2,67 @@
 <html lang="en">
 <head><meta charset="utf-8"><title>Library Organizer</title></head>
 <body>
-<div id="OrganizerPageP7" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox,emby-select">
+<div id="OrganizerPageP8" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox,emby-select">
   <style>
-    #OrganizerPageP7 { --lo-line: rgba(127,127,127,.35); --lo-soft: rgba(127,127,127,.14); --lo-accent: var(--theme-primary-color, #00a4dc); }
-    #OrganizerPageP7 .lo-wrap { max-width: 62em; margin: 0 auto; padding: 1.6em 1em 6em; }
-    #OrganizerPageP7 h1 { margin: .6em 0 .1em; }
-    #OrganizerPageP7 h1 small { opacity: .5; font-size: .45em; font-weight: normal; margin-left: .5em; }
-    #OrganizerPageP7 .lo-sub { opacity: .7; margin: 0 0 1em; }
-    #OrganizerPageP7 .lo-tabs { display: flex; gap: .25em; border-bottom: 1px solid var(--lo-line); margin: 1em 0; overflow-x: auto; }
-    #OrganizerPageP7 .lo-tab { background: none; border: 0; border-bottom: 3px solid transparent; color: inherit; padding: .7em 1.1em; cursor: pointer; font-size: 1em; opacity: .7; white-space: nowrap; }
-    #OrganizerPageP7 .lo-tab.on { border-bottom-color: var(--lo-accent); opacity: 1; font-weight: 600; }
-    #OrganizerPageP7 .lo-panel { display: none; }
-    #OrganizerPageP7 .lo-panel.on { display: block; }
-    #OrganizerPageP7 .lo-card { border: 1px solid var(--lo-line); border-radius: 10px; margin: .8em 0; background: var(--lo-soft); }
-    #OrganizerPageP7 .lo-card > .lo-body { padding: .2em 1.1em 1em; }
-    #OrganizerPageP7 .lo-card h3 { margin: 1em 0 .4em; font-size: 1.05em; }
-    #OrganizerPageP7 .lo-head { display: flex; align-items: center; gap: .7em; padding: .7em 1em; cursor: pointer; flex-wrap: wrap; }
-    #OrganizerPageP7 .lo-head .lo-name { flex: 1 1 12em; font-weight: 600; font-size: 1.05em; min-width: 8em; }
-    #OrganizerPageP7 .lo-head .lo-name input { width: 100%; font-weight: 600; }
-    #OrganizerPageP7 .lo-art { width: 38px; height: 56px; border-radius: 4px; object-fit: cover; background: var(--lo-soft); display: none; }
-    #OrganizerPageP7 .lo-chip { display: inline-block; background: var(--lo-soft); border: 1px solid var(--lo-line); border-radius: 999px; padding: .1em .7em; font-size: .82em; margin: .1em .25em .1em 0; white-space: nowrap; }
-    #OrganizerPageP7 .lo-chip.ok { border-color: #3a3; color: #5c5; }
-    #OrganizerPageP7 .lo-chip.warn { border-color: #c80; color: #fb3; }
-    #OrganizerPageP7 .lo-chip.off { opacity: .6; }
-    #OrganizerPageP7 .lo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: .6em 1.2em; }
-    #OrganizerPageP7 label.lo-f { display: block; font-size: .92em; }
-    #OrganizerPageP7 label.lo-f > span { display: block; opacity: .75; margin-bottom: .2em; }
-    #OrganizerPageP7 input[type=text], #OrganizerPageP7 input[type=number], #OrganizerPageP7 input[type=search], #OrganizerPageP7 select {
+    #OrganizerPageP8 { --lo-line: rgba(127,127,127,.35); --lo-soft: rgba(127,127,127,.14); --lo-accent: var(--theme-primary-color, #00a4dc); }
+    #OrganizerPageP8 .lo-wrap { max-width: 62em; margin: 0 auto; padding: 1.6em 1em 6em; }
+    #OrganizerPageP8 h1 { margin: .6em 0 .1em; }
+    #OrganizerPageP8 h1 small { opacity: .5; font-size: .45em; font-weight: normal; margin-left: .5em; }
+    #OrganizerPageP8 .lo-sub { opacity: .7; margin: 0 0 1em; }
+    #OrganizerPageP8 .lo-tabs { display: flex; gap: .25em; border-bottom: 1px solid var(--lo-line); margin: 1em 0; overflow-x: auto; }
+    #OrganizerPageP8 .lo-tab { background: none; border: 0; border-bottom: 3px solid transparent; color: inherit; padding: .7em 1.1em; cursor: pointer; font-size: 1em; opacity: .7; white-space: nowrap; }
+    #OrganizerPageP8 .lo-tab.on { border-bottom-color: var(--lo-accent); opacity: 1; font-weight: 600; }
+    #OrganizerPageP8 .lo-panel { display: none; }
+    #OrganizerPageP8 .lo-panel.on { display: block; }
+    #OrganizerPageP8 .lo-card { border: 1px solid var(--lo-line); border-radius: 10px; margin: .8em 0; background: var(--lo-soft); }
+    #OrganizerPageP8 .lo-card > .lo-body { padding: .2em 1.1em 1em; }
+    #OrganizerPageP8 .lo-card h3 { margin: 1em 0 .4em; font-size: 1.05em; }
+    #OrganizerPageP8 .lo-head { display: flex; align-items: center; gap: .7em; padding: .7em 1em; cursor: pointer; flex-wrap: wrap; }
+    #OrganizerPageP8 .lo-head .lo-name { flex: 1 1 12em; font-weight: 600; font-size: 1.05em; min-width: 8em; }
+    #OrganizerPageP8 .lo-head .lo-name input { width: 100%; font-weight: 600; }
+    #OrganizerPageP8 .lo-art { width: 38px; height: 56px; border-radius: 4px; object-fit: cover; background: var(--lo-soft); display: none; }
+    #OrganizerPageP8 .lo-chip { display: inline-block; background: var(--lo-soft); border: 1px solid var(--lo-line); border-radius: 999px; padding: .1em .7em; font-size: .82em; margin: .1em .25em .1em 0; white-space: nowrap; }
+    #OrganizerPageP8 .lo-chip.ok { border-color: #3a3; color: #5c5; }
+    #OrganizerPageP8 .lo-chip.warn { border-color: #c80; color: #fb3; }
+    #OrganizerPageP8 .lo-chip.off { opacity: .6; }
+    #OrganizerPageP8 .lo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: .6em 1.2em; }
+    #OrganizerPageP8 label.lo-f { display: block; font-size: .92em; }
+    #OrganizerPageP8 label.lo-f > span { display: block; opacity: .75; margin-bottom: .2em; }
+    #OrganizerPageP8 input[type=text], #OrganizerPageP8 input[type=number], #OrganizerPageP8 input[type=search], #OrganizerPageP8 select {
       width: 100%; box-sizing: border-box; padding: .5em .6em; border-radius: 6px; border: 1px solid var(--lo-line); background: var(--lo-soft); color: inherit; font: inherit; }
-    #OrganizerPageP7 select option { background: Canvas; color: CanvasText; }
-    #OrganizerPageP7 .lo-check { display: flex; align-items: flex-start; gap: .55em; margin: .5em 0; cursor: pointer; }
-    #OrganizerPageP7 .lo-check input { margin-top: .25em; }
-    #OrganizerPageP7 button.lo-btn { background: var(--lo-soft); border: 1px solid var(--lo-line); color: inherit; border-radius: 6px; padding: .5em 1em; cursor: pointer; font: inherit; }
-    #OrganizerPageP7 button.lo-btn:hover { border-color: var(--lo-accent); }
-    #OrganizerPageP7 button.lo-btn.primary { background: var(--lo-accent); border-color: var(--lo-accent); color: #fff; }
-    #OrganizerPageP7 button.lo-btn.small { padding: .25em .7em; font-size: .85em; }
-    #OrganizerPageP7 button.lo-btn.danger:hover { border-color: #d44; color: #f77; }
-    #OrganizerPageP7 .lo-tools { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .8em 0; }
-    #OrganizerPageP7 .lo-tools input[type=search] { flex: 1 1 14em; width: auto; }
-    #OrganizerPageP7 details { margin: .8em 0; }
-    #OrganizerPageP7 summary { cursor: pointer; opacity: .9; padding: .2em 0; }
-    #OrganizerPageP7 .lo-note { opacity: .7; font-size: .9em; margin: .3em 0; }
-    #OrganizerPageP7 .lo-warn { margin: .6em 0; padding: .6em .8em; border: 1px solid #c80; border-radius: 6px; color: #fb3; display: none; }
-    #OrganizerPageP7 .lo-row { display: flex; align-items: center; gap: .5em; margin: .25em 0; flex-wrap: wrap; }
-    #OrganizerPageP7 .lo-row .t { flex: 1 1 14em; }
-    #OrganizerPageP7 .lo-row .why { opacity: .65; font-size: .85em; }
-    #OrganizerPageP7 .lo-table { width: 100%; border-collapse: collapse; font-size: .92em; }
-    #OrganizerPageP7 .lo-table td, #OrganizerPageP7 .lo-table th { text-align: left; padding: .4em .6em; border-bottom: 1px solid var(--lo-line); }
-    #OrganizerPageP7 .lo-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(20,20,20,.94); border-top: 1px solid var(--lo-line); padding: .6em 1em; display: flex; gap: .6em; align-items: center; justify-content: flex-end; color: #eee; }
-    #OrganizerPageP7 .lo-bar .dirty { margin-right: auto; color: #fb3; display: none; }
-    #OrganizerPageP7 .lo-bar .msg { margin-right: auto; opacity: .85; }
-    #OrganizerPageP7 .lo-vals span.v { cursor: pointer; margin-right: .8em; text-decoration: underline dotted; display: inline-block; }
-    #OrganizerPageP7 .lo-body { display: none; }
-    #OrganizerPageP7 .lo-card.open > .lo-body { display: block; }
-    #OrganizerPageP7 .lo-caret { transition: transform .15s; opacity: .6; cursor: pointer; }
-    #OrganizerPageP7 .lo-card.open .lo-caret { transform: rotate(90deg); }
-    #OrganizerPageP7 .lo-card.static > .lo-body { display: block; }
+    #OrganizerPageP8 select option { background: Canvas; color: CanvasText; }
+    #OrganizerPageP8 .lo-check { display: flex; align-items: flex-start; gap: .55em; margin: .5em 0; cursor: pointer; }
+    #OrganizerPageP8 .lo-check input { margin-top: .25em; }
+    #OrganizerPageP8 button.lo-btn { background: var(--lo-soft); border: 1px solid var(--lo-line); color: inherit; border-radius: 6px; padding: .5em 1em; cursor: pointer; font: inherit; }
+    #OrganizerPageP8 button.lo-btn:hover { border-color: var(--lo-accent); }
+    #OrganizerPageP8 button.lo-btn.primary { background: var(--lo-accent); border-color: var(--lo-accent); color: #fff; }
+    #OrganizerPageP8 button.lo-btn.small { padding: .25em .7em; font-size: .85em; }
+    #OrganizerPageP8 button.lo-btn.danger:hover { border-color: #d44; color: #f77; }
+    #OrganizerPageP8 .lo-tools { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .8em 0; }
+    #OrganizerPageP8 .lo-tools input[type=search] { flex: 1 1 14em; width: auto; }
+    #OrganizerPageP8 details { margin: .8em 0; }
+    #OrganizerPageP8 summary { cursor: pointer; opacity: .9; padding: .2em 0; }
+    #OrganizerPageP8 .lo-note { opacity: .7; font-size: .9em; margin: .3em 0; }
+    #OrganizerPageP8 .lo-warn { margin: .6em 0; padding: .6em .8em; border: 1px solid #c80; border-radius: 6px; color: #fb3; display: none; }
+    #OrganizerPageP8 .lo-row { display: flex; align-items: center; gap: .5em; margin: .25em 0; flex-wrap: wrap; }
+    #OrganizerPageP8 .lo-row .t { flex: 1 1 14em; }
+    #OrganizerPageP8 .lo-row .why { opacity: .65; font-size: .85em; }
+    #OrganizerPageP8 .lo-table { width: 100%; border-collapse: collapse; font-size: .92em; }
+    #OrganizerPageP8 .lo-table td, #OrganizerPageP8 .lo-table th { text-align: left; padding: .4em .6em; border-bottom: 1px solid var(--lo-line); }
+    #OrganizerPageP8 .lo-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(20,20,20,.94); border-top: 1px solid var(--lo-line); padding: .6em 1em; display: flex; gap: .6em; align-items: center; justify-content: flex-end; color: #eee; }
+    #OrganizerPageP8 .lo-bar .dirty { margin-right: auto; color: #fb3; display: none; }
+    #OrganizerPageP8 .lo-bar .msg { margin-right: auto; opacity: .85; }
+    #OrganizerPageP8 .lo-vals span.v { cursor: pointer; margin-right: .8em; text-decoration: underline dotted; display: inline-block; }
+    #OrganizerPageP8 .lo-body { display: none; }
+    #OrganizerPageP8 .lo-card.open > .lo-body { display: block; }
+    #OrganizerPageP8 .lo-caret { transition: transform .15s; opacity: .6; cursor: pointer; }
+    #OrganizerPageP8 .lo-card.open .lo-caret { transform: rotate(90deg); }
+    #OrganizerPageP8 .lo-card.static > .lo-body { display: block; }
   </style>
 
   <div data-role="content">
     <div class="lo-wrap">
-      <h1>Library Organizer <small id="loVersion">1.1.0</small></h1>
+      <h1>Library Organizer <small id="loVersion">1.1.1</small></h1>
       <p class="lo-sub">Collections that build and order themselves from your library.</p>
 
       <div class="lo-tabs" role="tablist">
@@ -113,6 +113,11 @@
             <label class="lo-f"><span>Only if there are at least</span><input type="number" id="autoMin" min="1"></label>
             <label class="lo-f"><span>Order inside genre and country collections</span><select id="autoOrder"></select></label>
           </div>
+        </div></div>
+
+        <div class="lo-card static"><div class="lo-body">
+          <h3>Collections page</h3>
+          <label class="lo-check"><input type="checkbox" id="atoz"><div>Sort every collection A to Z<div class="lo-note">Christmas Movies under C, Filipino Movies under F, franchises and genres mixed in. Turn off to use pins, groups and the order below instead.</div></div></label>
         </div></div>
 
         <div class="lo-card static"><div class="lo-body">
@@ -205,8 +210,8 @@
   <script type="text/javascript">
     (function () {
       var pluginId = '6f1c2a54-3b7e-4d0a-9a51-2c8e7d4b1f90';
-      var PAGE_VERSION = 7;
-      var page = document.querySelector('#OrganizerPageP7');
+      var PAGE_VERSION = 8;
+      var page = document.querySelector('#OrganizerPageP8');
       var cfg = null, lastList = null, dirty = false, values = null;
 
       function $(s, r) { return (r || page).querySelector(s); }
@@ -332,7 +337,7 @@
             '<div class="lo-grid">' +
               '<label class="lo-f"><span>Sort titles by</span><select data-k="ItemOrder" class="selOrder">' + opts(ORDER, ord) + '</select></label>' +
               '<label class="lo-f"><span>Direction</span><select data-bool="ItemDescending">' + opts([['false', 'Ascending (oldest, lowest, A to Z first)'], ['true', 'Descending (newest, highest, Z to A first)']], r.ItemDescending ? 'true' : 'false') + '</select></label>' +
-              '<label class="lo-f" title="Pins this collection near the top of the Collections page. Lower comes first."><span>Pin to position (0 = don\'t pin)</span><input type="number" data-num="Position" min="0" value="' + esc(r.Position || 0) + '"></label>' +
+              '<label class="lo-f" title="Pins this collection near the top of the Collections page. Lower comes first."><span>Pin to position (0 = don\'t pin; off while A to Z is on)</span><input type="number" data-num="Position" min="0" value="' + esc(r.Position || 0) + '"></label>' +
             '</div>' +
 
             '<h3>Home screen</h3>' +
@@ -439,6 +444,8 @@
       function chipList(box, list, node, kind) {
         box.innerHTML = '';
         if (!list.length) { box.appendChild(el('<div class="lo-note">None</div>')); return; }
+        // A to Z (numbers in order, so "Part 2" comes before "Part 10"); also how they are saved.
+        list.sort(function (x, y) { return entryLabel(x).localeCompare(entryLabel(y), undefined, { numeric: true, sensitivity: 'base' }); });
         list.forEach(function (e) {
           var row = el('<div class="lo-row"><span class="t">' + esc(entryLabel(e)) + '</span><button type="button" class="lo-btn small">Undo</button></div>');
           $('button', row).onclick = function () { node[kind] = without(node[kind], entryId(e)); renderLists(node); setDirty(true); refreshRule(node); };
@@ -706,6 +713,7 @@
         cfg.AutoCountries = csv($('#autoCountries').value);
         cfg.AutoFranchiseCollections = $('#autoFranchise').checked;
         cfg.GroupAutoCollections = $('#autoGroup').checked;
+        cfg.CollectionsAtoZ = $('#atoz').checked;
         cfg.CollectionOrder = $('#collectionOrder').value;
         cfg.FranchiseItemOrder = $('#franchiseOrder').value;
         cfg.AutoItemOrder = $('#autoOrder').value;
@@ -733,6 +741,7 @@
         $('#autoCountries').value = (c.AutoCountries || []).join(', ');
         $('#autoFranchise').checked = c.AutoFranchiseCollections !== false;
         $('#autoGroup').checked = c.GroupAutoCollections !== false;
+        $('#atoz').checked = c.CollectionsAtoZ !== false;
         $('#collectionOrder').value = c.CollectionOrder || 'Name';
         fillSelect('#franchiseOrder', FRANCHISE_ORDER, normOrder(c.FranchiseItemOrder));
         fillSelect('#autoOrder', AUTO_ORDER, c.AutoItemOrder ? normOrder(c.AutoItemOrder) : 'Name');

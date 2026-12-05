@@ -176,7 +176,7 @@ public class OrganizerController : ControllerBase
             return BadRequest();
         }
 
-        Learning.Trust(request.Rule, request.Kind == "genre" ? "genre" : "tag", request.Value, request.Trust);
+        Learning.Trust(request.Rule, request.Kind is "genre" or "word" ? request.Kind : "tag", request.Value, request.Trust);
         return NoContent();
     }
 

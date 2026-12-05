@@ -159,9 +159,18 @@ public static class Learning
         return !TitleSaysSo(rule, item);
     }
 
-    private static bool TitleSaysSo(CollectionRule rule, BaseItem item) =>
-        rule.TitleKeywords.Any(k => !string.IsNullOrWhiteSpace(k)
+    private static bool TitleSaysSo(CollectionRule rule, BaseItem item, string[]? words = null) =>
+        (words ?? Filter(rule, "word", rule.TitleKeywords)).Any(k => !string.IsNullOrWhiteSpace(k)
                                     && (item.Name ?? string.Empty).Contains(k.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private static readonly string[] GenericWords = { "film", "films", "movie", "movies", "series", "show", "shows" };
+
+    /// <summary>A title word that is part of what the list is called ("christmas" for "Christmas film") is never second-guessed.</summary>
+    private static bool Protected(CollectionRule rule, string word) =>
+        rule.PublicGenres.Select(WikidataLists.Label)
+            .SelectMany(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            .Select(t => t.Trim().ToLowerInvariant())
+            .Any(t => t.Length >= 4 && !GenericWords.Contains(t) && word.Contains(t, StringComparison.OrdinalIgnoreCase));
 
     private static bool OnList(CollectionRule rule, BaseItem item) =>
         rule.PublicGenres.Any(e => WikidataLists.Contains(WikidataLists.Qid(e), item));
@@ -214,12 +223,17 @@ public static class Learning
         var excluded = RuleMatcher.ItemIds(rule.ExcludeItems);
         var ignored = new List<SignalRecord>();
 
-        void Check(string kind, string noun, string[] values, Func<BaseItem, string[]> read)
+        string[] words = rule.TitleKeywords;
+
+        void Check(string kind, string noun, string[] values, Func<BaseItem, string, bool> has)
         {
             foreach (var value in values.Where(v => !string.IsNullOrWhiteSpace(v)))
             {
-                // Never second-guess a word the rule also searches titles for ("christmas").
-                if (rule.TitleKeywords.Any(k => !string.IsNullOrWhiteSpace(k) && value.Contains(k.Trim(), StringComparison.OrdinalIgnoreCase)))
+                // Never second-guess what the list is called ("christmas"), nor a tag or genre that is itself a
+                // title word the rule still trusts.
+                if (kind == "word"
+                    ? Protected(rule, value)
+                    : words.Any(k => !string.IsNullOrWhiteSpace(k) && value.Contains(k.Trim(), StringComparison.OrdinalIgnoreCase)))
                 {
                     continue;
                 }
@@ -229,8 +243,9 @@ public static class Learning
                     continue;
                 }
 
-                var withValue = pool.Where(i => read(i).Any(v => SameValue(v, value))).ToList();
-                var good = withValue.Count(i => OnList(rule, i) || included.Contains(i.Id.ToString("N")) || TitleSaysSo(rule, i));
+                var withValue = pool.Where(i => has(i, value)).ToList();
+                var good = withValue.Count(i => OnList(rule, i) || included.Contains(i.Id.ToString("N"))
+                                                || (kind != "word" && TitleSaysSo(rule, i, words)));
                 var removed = withValue.Count(i => excluded.Contains(i.Id.ToString("N")));
                 var total = withValue.Count;
                 string? why = null;
@@ -250,8 +265,12 @@ public static class Learning
             }
         }
 
-        Check("genre", "genre", rule.Genres, i => i.Genres);
-        Check("tag", "tag", rule.Tags, i => i.Tags);
+        // Title words first, so a noisy word ("musical") no longer vouches for the tags and genres checked after it.
+        Check("word", "title word", rule.TitleKeywords,
+            (i, v) => (i.Name ?? string.Empty).Contains(v.Trim(), StringComparison.OrdinalIgnoreCase));
+        words = rule.TitleKeywords.Where(k => !ignored.Any(x => x.Kind == "word" && SameValue(x.Value, k))).ToArray();
+        Check("genre", "genre", rule.Genres, (i, v) => i.Genres.Any(g => SameValue(g, v)));
+        Check("tag", "tag", rule.Tags, (i, v) => i.Tags.Any(t => SameValue(t, v)));
         record.Ignored = ignored;
     }
 

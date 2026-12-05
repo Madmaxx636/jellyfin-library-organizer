@@ -68,7 +68,7 @@ public static class RuleMatcher
         AddCheck(checks, rule.Franchises, v => item is MediaBrowser.Controller.Entities.Movies.Movie m && Eq(m.CollectionName, v));
         AddCheck(checks, rule.Studios, v => item.Studios.Any(s => Eq(s, v)));
         AddCheck(checks, rule.OfficialRatings, v => Eq(item.OfficialRating, v));
-        AddCheck(checks, rule.TitleKeywords, v => Contains(item.Name, v));
+        AddCheck(checks, Learning.Filter(rule, "word", rule.TitleKeywords), v => Contains(item.Name, v));
         if (Clean(rule.Languages).Length > 0)
         {
             checks.Add(Languages.AnyMatch(AudioLanguages(item), rule.Languages));
@@ -138,7 +138,7 @@ public static class RuleMatcher
         Hits("franchise", rule.Franchises, v => item is MediaBrowser.Controller.Entities.Movies.Movie m && Eq(m.CollectionName, v));
         Hits("studio", rule.Studios, v => item.Studios.Any(s => Eq(s, v)));
         Hits("rating", rule.OfficialRatings, v => Eq(item.OfficialRating, v));
-        Hits("title word", rule.TitleKeywords, v => Contains(item.Name, v));
+        Hits("title word", Learning.Filter(rule, "word", rule.TitleKeywords), v => Contains(item.Name, v));
         if (Clean(rule.Languages).Length > 0 && Languages.AnyMatch(AudioLanguages(item), rule.Languages))
         {
             why.Add("audio language");

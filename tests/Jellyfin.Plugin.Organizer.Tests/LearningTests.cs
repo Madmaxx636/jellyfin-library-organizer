@@ -168,4 +168,38 @@ public class LearningTests : IDisposable
         Assert.Equal("Unsure", RuleMatcher.Verdict(rule, Film("Cats", "tt5697572", new[] { "Musical" })));
         Assert.Null(RuleMatcher.Verdict(new CollectionRule { Genres = new[] { "Comedy" } }, Film("X", "tt1")));
     }
+
+    [Fact]
+    public async System.Threading.Tasks.Task ANoisyTitleWordIsIgnoredButTheListsOwnWordIsNot()
+    {
+        var items = Library(out var known);
+        for (var i = 0; i < 6; i++) items.Add(Film($"High School Musical {i}", $"tt60000{i:D2}"));
+        for (var i = 0; i < 3; i++) items.Add(Film($"Christmas Cabin {i}", $"tt50000{i:D2}"));
+        WikidataLists.Seed(Q, known, Array.Empty<string>(), Array.Empty<string>());
+        Learning.CheckOnline = false;
+        var rule = Rule();
+        rule.Genres = Array.Empty<string>();
+        rule.Tags = Array.Empty<string>();
+        rule.TitleKeywords = new[] { "christmas", "musical" };
+        Assert.True(RuleMatcher.Matches(rule, items.First(f => f.Name == "High School Musical 0")));
+
+        await Learning.AnalyzeAsync(rule, items, null, CancellationToken.None);
+
+        Assert.True(Learning.IsIgnored(rule.Name, "word", "musical"));
+        Assert.False(Learning.IsIgnored(rule.Name, "word", "christmas"));
+        Assert.False(RuleMatcher.Matches(rule, items.First(f => f.Name == "High School Musical 0")));
+        Assert.True(RuleMatcher.Matches(rule, items.First(f => f.Name == "Christmas Cabin 0")));
+    }
+
+    [Fact]
+    public void ANoisyWordNoLongerShieldsATitleFromTheOnlineCheck()
+    {
+        var rule = Rule();
+        rule.Genres = new[] { "Musical" };
+        Learning.Ignore(rule.Name, "word", "musical");
+        rule.TitleKeywords = new[] { "christmas", "musical" };
+        var hsm = Film("High School Musical", "tt0475293", new[] { "Musical" });
+        Learning.SetFilm("tt0475293", "Q1");
+        Assert.True(Learning.RuledOut(rule, hsm));
+    }
 }

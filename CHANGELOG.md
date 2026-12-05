@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 - Collections in A to Z order, and title words learn too
+
+Changed
+- **The Collections page is plain A to Z.** Christmas Movies sits under C and Filipino Movies under F, with franchises, countries and genres mixed in by name. Pins, groups and "put these collections first" are ignored while this is on. This is switched on once for existing installs; turn off "Sort every collection A to Z" on the Automatic tab to get pins and groups back.
+- "Never in this collection", "Always in this collection" and the public lists on each collection are shown and saved in A to Z order, with numbers in order (High School Musical, 2, 3).
+
+Fixed
+- A title word on a rule (for example "musical" on the Christmas rule) was always trusted, so High School Musical and every other title with that word still got in, and the online Wikidata check skipped them. Title words are now learned like tags and genres: a word that rarely matches the public list, or that you removed three or more titles for, stops counting. The word that names the list itself ("christmas" for "Christmas film") is never ignored. Undo it on the Overview tab.
+
 ## 1.1.0 - More story orders, and Christmas that stays Christmas
 
 New

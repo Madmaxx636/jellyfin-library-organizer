@@ -143,6 +143,12 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Group movies that belong to the same franchise (Star Wars, Indiana Jones) from TMDb collection data.</summary>
     public bool AutoFranchiseCollections { get; set; } = true;
 
+    /// <summary>
+    /// Sort every collection on the Collections page by name only ("Christmas Movies" under C), ignoring pins,
+    /// groups and the collection order below.
+    /// </summary>
+    public bool CollectionsAtoZ { get; set; } = true;
+
     /// <summary>Sort automatic collections as franchises, then countries, then genres, instead of one A-Z list.</summary>
     public bool GroupAutoCollections { get; set; } = true;
 
@@ -189,13 +195,13 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Bumped when a new version needs to change older saved settings once.</summary>
     public int SettingsVersion { get; set; }
 
-    public const int CurrentSettingsVersion = 7;
+    public const int CurrentSettingsVersion = 8;
 
     /// <summary>
     /// Bumped whenever the settings page gains fields. A page older than this can't send them, so a save from
     /// it must not reset them. Also part of the page address, so browsers never reuse an old cached page.
     /// </summary>
-    public const int CurrentPageVersion = 7;
+    public const int CurrentPageVersion = 8;
 
     public int PageVersion { get; set; }
 
@@ -292,6 +298,11 @@ public class PluginConfiguration : BasePluginConfiguration
             }
         }
 
+        if (incoming.PageVersion < 8)
+        {
+            incoming.CollectionsAtoZ = existing.CollectionsAtoZ;
+        }
+
         if (incoming.PageVersion < 7)
         {
             incoming.LearnFromLibrary = existing.LearnFromLibrary;
@@ -363,6 +374,12 @@ public class PluginConfiguration : BasePluginConfiguration
             {
                 config.FranchiseItemOrder = "Story";
             }
+        }
+
+        if (config.SettingsVersion < 8)
+        {
+            // The Collections page is plain A to Z now unless you switch pins and groups back on.
+            config.CollectionsAtoZ = true;
         }
 
         config.SettingsVersion = CurrentSettingsVersion;

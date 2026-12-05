@@ -235,7 +235,9 @@ public class SyncCollectionsTask : IScheduledTask
         box = _library.GetItemById(box.Id) as BoxSet ?? box;
 
         // Where the collection sits among the others, and the order of the titles inside it.
-        box.ForcedSortName = ItemSorter.CollectionSortName(rule, matched, config.CollectionOrder);
+        box.ForcedSortName = config.CollectionsAtoZ ? string.Empty : ItemSorter.CollectionSortName(rule, matched, config.CollectionOrder);
+        // Jellyfin caches the sort name it made from the old forced one; clear it so it is worked out again.
+        box.SortName = null!;
         var native = ItemSorter.NativeDisplayOrder(rule.ItemOrder, rule.ItemDescending);
         if (native is not null)
         {

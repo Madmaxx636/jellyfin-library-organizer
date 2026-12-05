@@ -2,3 +2,7 @@ out/
 bin/
 obj/
 *.zip
+.dotnet/
+.cache/
+.local/
+.nuget/
