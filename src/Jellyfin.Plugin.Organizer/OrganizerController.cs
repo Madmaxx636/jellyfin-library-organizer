@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Jellyfin.Plugin.Organizer.Configuration;
+using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Library;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -30,7 +31,7 @@ public record LearnedResult(List<LearnedSignal> Signals, List<RuledOutTitle> Rul
 
 public record TrustRequest(string Rule, string Kind, string Value, bool Trust);
 
-public record StatusResult(SyncReport? Last, int Collections, string Version, List<string> StoryNames);
+public record StatusResult(SyncReport? Last, int Collections, string Version, List<string> StoryNames, bool GroupingIntoCollections);
 
 [ApiController]
 [Authorize(Policy = "RequiresElevation")]
@@ -38,8 +39,31 @@ public record StatusResult(SyncReport? Last, int Collections, string Version, Li
 public class OrganizerController : ControllerBase
 {
     private readonly ILibraryManager _library;
+    private readonly IServerConfigurationManager _server;
 
-    public OrganizerController(ILibraryManager library) => _library = library;
+    public OrganizerController(ILibraryManager library, IServerConfigurationManager server)
+    {
+        _library = library;
+        _server = server;
+    }
+
+    /// <summary>
+    /// Jellyfin's "Group movies into collections" swaps each movie for a collection it is in wherever apps list
+    /// movies. With genre and country collections that is nearly every movie, so "Recently added" fills with them.
+    /// </summary>
+    private bool Grouping =>
+        _server.Configuration.EnableGroupingMoviesIntoCollections || _server.Configuration.EnableGroupingShowsIntoCollections;
+
+    /// <summary>Turns off Jellyfin's "Group movies into collections" (and the same for shows).</summary>
+    [HttpPost("Grouping/Off")]
+    public ActionResult GroupingOff()
+    {
+        _server.Configuration.EnableGroupingMoviesIntoCollections = false;
+        _server.Configuration.EnableGroupingShowsIntoCollections = false;
+        _server.SaveConfiguration();
+        // A small body: the settings page's ajax helper expects JSON back.
+        return Ok(new { Done = true });
+    }
 
     /// <summary>What genres, tags, countries and so on exist in the library, with counts.</summary>
     [HttpGet("Values")]
@@ -177,7 +201,8 @@ public class OrganizerController : ControllerBase
         }
 
         Learning.Trust(request.Rule, request.Kind is "genre" or "word" ? request.Kind : "tag", request.Value, request.Trust);
-        return NoContent();
+        // A small body: the settings page's ajax helper expects JSON back.
+        return Ok(new { Done = true });
     }
 
     /// <summary>When the last sync ran and what it did.</summary>
@@ -190,6 +215,7 @@ public class OrganizerController : ControllerBase
             Recursive = true
         }).Count;
         return new StatusResult(SyncReport.Load(), boxes, typeof(Plugin).Assembly.GetName().Version?.ToString(3) ?? string.Empty,
-            ItemSorter.BuiltInStoryNames.ToList());
+            ItemSorter.BuiltInStoryNames.ToList(),
+            Grouping);
     }
 }

@@ -62,8 +62,9 @@
 
   <div data-role="content">
     <div class="lo-wrap">
-      <h1>Library Organizer <small id="loVersion">1.1.1</small></h1>
+      <h1>Library Organizer <small id="loVersion">1.1.2</small></h1>
       <p class="lo-sub">Collections that build and order themselves from your library.</p>
+      <div id="groupWarn" class="lo-warn"><b>Collections are showing up in "Recently added".</b> Jellyfin's "Group movies into collections" setting is on. It shows a collection in place of every movie that is in one, and this plugin puts nearly every movie in a genre or country collection, so movie lists and "Recently added" in every app fill with collections. Turning it off shows movies again; collections stay on the Collections page. <button type="button" class="lo-btn small" id="btnGroupOff">Turn it off</button></div>
 
       <div class="lo-tabs" role="tablist">
         <button type="button" class="lo-tab on" data-tab="collections">Collections</button>
@@ -647,6 +648,7 @@
       function loadStatus() {
         return ajax('GET', 'LibraryOrganizer/Status').then(function (s) {
           if (s.Version) { $('#loVersion').textContent = s.Version; }
+          $('#groupWarn').style.display = s.GroupingIntoCollections ? 'block' : 'none';
           if (s.StoryNames && s.StoryNames.length) { $('#storyNames').textContent = s.StoryNames.join(', '); }
           var b = $('#statusBox');
           if (!s.Last) { b.textContent = 'No sync has run yet. Press "Save and sync now".'; return s; }
@@ -685,6 +687,12 @@
           }
         }).catch(function () { box.textContent = 'Could not load what was learned.'; });
       }
+      $('#btnGroupOff').onclick = function () {
+        var b = this; b.disabled = true; b.textContent = 'Turning it off…';
+        ajax('POST', 'LibraryOrganizer/Grouping/Off').then(function () {
+          $('#groupWarn').innerHTML = 'Done. "Group movies into collections" is off. Refresh your apps to see movies in "Recently added" again.';
+        }).catch(function () { b.disabled = false; b.textContent = 'Could not turn it off. Try again'; });
+      };
       $('#btnPlan').onclick = function () {
         var box = $('#planBox'); box.textContent = 'Working it out…';
         ajax('GET', 'LibraryOrganizer/Plan').then(function (plan) {

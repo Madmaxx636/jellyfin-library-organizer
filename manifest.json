@@ -9,6 +9,14 @@
     "imageUrl": "",
     "versions": [
       {
+        "version": "1.1.2.0",
+        "changelog": "Warns when Jellyfin's \"Group movies into collections\" is on, which fills \"Recently added\" and movie lists in every app with collections, and offers a button to turn it off.",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/Madmaxx636/jellyfin-library-organizer/releases/download/v1.1.2/LibraryOrganizer_1.1.2.0.zip",
+        "checksum": "afc0a8b8bf23a0677eb0c9fd1cb8b3a5",
+        "timestamp": "2026-12-06T02:11:41Z"
+      },
+      {
         "version": "1.1.1.0",
         "changelog": "The Collections page lists every collection A to Z (pins and groups behind a switch). Title words such as \"musical\" are learned like tags and genres, so they stop pulling in unrelated titles. Never/always-include lists are shown A to Z.",
         "targetAbi": "10.11.0.0",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 - Warns when collections crowd out movies
+
+New
+- **A warning when Jellyfin's "Group movies into collections" is on**, with a button to turn it off. That setting shows a collection in place of every movie that is in one. Because this plugin puts nearly every movie in a genre or country collection, "Recently added" and movie lists in every app (web, Jellyflix, media centres) filled with collections. Turning it off shows the movies again; the collections stay on the Collections page.
+
 ## 1.1.1 - Collections in A to Z order, and title words learn too
 
 Changed
