@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.3 - Collections stay put alongside TMDb Box Sets
+
+Fixed
+- **Collections such as "The 1990s" were deleted at every library scan and made again afterwards** on servers that also have the TMDb Box Sets plugin. Jellyfin looked the name up on TMDb and gave the collection the id of an unrelated one; TMDb Box Sets then removed it because none of your movies belong to that. Collections this plugin makes are now locked against online lookups, and wrong ids are taken off existing ones at the next sync. A collection whose titles really are in that TMDb collection keeps its id.
+
+Notes
+- You can still edit a locked collection by hand. If you unlock one, the next sync locks it again.
+
 ## 1.1.2 - Warns when collections crowd out movies
 
 New

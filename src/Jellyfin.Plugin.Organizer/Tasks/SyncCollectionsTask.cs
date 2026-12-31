@@ -192,7 +192,8 @@ public class SyncCollectionsTask : IScheduledTask
             {
                 Name = rule.Name,
                 ItemIdList = matched.Select(m => m.Id.ToString("N")).ToArray(),
-                IsLocked = false
+                // Unlocked, Jellyfin would look the name up on TMDb and give it an unrelated collection's id (see TmdbGuard).
+                IsLocked = true
             }).ConfigureAwait(false);
             existing.Add(box);
             action = "created";
@@ -233,6 +234,15 @@ public class SyncCollectionsTask : IScheduledTask
         // Adding or removing items changes the stored collection, so work on a fresh copy. Saving the older
         // in-memory one would write the previous member list back and undo the change.
         box = _library.GetItemById(box.Id) as BoxSet ?? box;
+
+        if (action == "created" || config.ManagedCollectionNames.Contains(rule.Name, StringComparer.OrdinalIgnoreCase))
+        {
+            var wrongId = TmdbGuard.Protect(box, matched);
+            if (wrongId is not null)
+            {
+                _log.LogInformation("Took TMDb collection id {Id} off '{Rule}': its titles aren't in that collection", wrongId, rule.Name);
+            }
+        }
 
         // Where the collection sits among the others, and the order of the titles inside it.
         box.ForcedSortName = config.CollectionsAtoZ ? string.Empty : ItemSorter.CollectionSortName(rule, matched, config.CollectionOrder);
